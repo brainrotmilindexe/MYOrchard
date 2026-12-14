@@ -2,13 +2,15 @@
 
 **A working analytics platform for agricultural and commercial data.**
 
+[**Open the live application →**](https://myorchard.onrender.com)
+
 Upload a spreadsheet and MYOrchard profiles every column, scores data quality,
 cleans with a recorded audit trail, runs exploratory and statistical analysis,
 builds and validates predictive models, simulates scenarios, and exports PDF,
 HTML, Excel, CSV and JSON reports — all computed by real analytical code on your data.
 
-Live application: **https://myorchard.onrender.com** (synthetic demonstration data;
-free instance, so the first visit after a pause takes up to a minute).
+Live at **https://myorchard.onrender.com** (synthetic demonstration data; free
+instance, so the first visit after a pause takes up to a minute).
 
 The repository began as a single-dataset mango portfolio project. It has been
 rebuilt into an application: a FastAPI backend, a React/TypeScript interface, a
