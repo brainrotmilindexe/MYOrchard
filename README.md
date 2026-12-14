@@ -18,6 +18,7 @@ synthetic mango dataset is preserved as the demonstration environment.
 
 - [What it does](#what-it-does)
 - [Quick start](#quick-start)
+- [Deployment](#deployment)
 - [How to use it](#how-to-use-it)
 - [Screenshots](#screenshots)
 - [Architecture](#architecture)
@@ -75,6 +76,37 @@ make serve         # serve API + UI on port 3000
 
 The application needs no accounts, API keys or external services. Data is stored
 under `storage/` on the machine running it.
+
+## Deployment
+
+A public instance runs at **https://myorchard.onrender.com** with the
+demonstration dataset enabled.
+
+It is a Render web service built from the `Dockerfile` in this repository. The
+image builds the React app, installs the Python dependencies, and serves the API
+and the UI from one port.
+
+To deploy your own copy:
+
+1. Fork this repository, or push it to your own GitHub account.
+2. In Render, choose **New → Web Service** and select the repository.
+3. Set **Language** to `Docker`. Render finds `./Dockerfile` automatically.
+4. Set **Health Check Path** to `/api/health`.
+5. Choose the **Free** instance type and deploy.
+
+No environment variables or secrets are required. Optional settings:
+`MYORCHARD_STORAGE_DIR` (data directory), `MYORCHARD_MAX_UPLOAD_MB`,
+`MYORCHARD_MAX_ROWS`. `PORT` is set by the host and read at start-up.
+
+Pushes to `main` redeploy the service automatically.
+
+**Free-plan limits.** The instance sleeps after 15 minutes without traffic, so
+the first visit after a pause waits 30–60 seconds. The disk is temporary: on
+restart or redeploy, uploaded datasets and model runs are lost. The bundled
+demonstration dataset is not lost — press *Explore the demonstration dataset*
+to install it again. Free instances have 512 MB of memory, which is enough for
+the demonstration data and moderate uploads within the limits in
+[LIMITATIONS.md](docs/LIMITATIONS.md).
 
 ## How to use it
 
