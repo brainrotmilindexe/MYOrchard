@@ -249,6 +249,32 @@ table.matrix td, table.matrix th { padding: 6px 7px; font-size: 12px; text-align
 .flow { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; color: var(--muted); font-size: 11.5px; letter-spacing: 0.04em; text-transform: uppercase; }
 .flow span.sep { color: var(--line-strong); }
 
+/* ---------- landing: why / use cases / methodology ---------- */
+.top-link { color: var(--ink-soft); text-decoration: none; padding: 4px 2px; }
+.top-link:hover { color: var(--brand); text-decoration: underline; }
+.landing-section { max-width: 1140px; margin: 0 auto; padding: 46px 28px 8px; border-top: 1px solid var(--line); scroll-margin-top: 16px; }
+.landing-section h2 { font-family: var(--serif); font-size: 27px; line-height: 1.2; color: var(--brand); max-width: 42ch; margin: 6px 0 12px; }
+.landing-section .lede { max-width: 78ch; color: var(--ink-soft); }
+.eyebrow { display: inline-block; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.11em; color: var(--accent); font-weight: 600; }
+.why-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 20px 0 8px; }
+.why-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 16px 18px; }
+.why-card h4 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--brand); margin: 0 0 6px; }
+.compare-title { font-family: var(--serif); font-size: 19px; color: var(--brand); margin: 26px 0 6px; }
+.table-wrap { overflow-x: auto; margin: 10px 0 4px; }
+table.compare { width: 100%; border-collapse: collapse; font-size: 13px; background: var(--surface); }
+table.compare th { background: var(--brand); color: #fff; text-align: left; padding: 8px 10px; font-weight: 600; }
+table.compare td { border: 1px solid var(--line); padding: 8px 10px; vertical-align: top; color: var(--ink-soft); }
+table.compare td:first-child { color: var(--ink); font-weight: 600; white-space: nowrap; }
+table.compare tbody tr:nth-child(even) { background: var(--surface-2); }
+.small-link { display: inline-block; margin-top: 8px; font-size: 12.5px; color: var(--accent); text-decoration: none; }
+.small-link:hover { text-decoration: underline; }
+.trust-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 22px; margin: 18px 0 10px; }
+.trust-grid strong { font-size: 13px; color: var(--brand); }
+.trust-grid p { margin: 3px 0 0; }
+.landing-footer { max-width: 1140px; margin: 34px auto 0; padding: 20px 28px 44px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+.landing-footer a { color: var(--accent); text-decoration: none; }
+.landing-footer a:hover { text-decoration: underline; }
+
 /* ---------- app shell ---------- */
 .shell { display: grid; grid-template-columns: 246px minmax(0, 1fr); min-height: 100%; }
 .sidebar {
@@ -345,4 +371,6 @@ table.matrix td, table.matrix th { padding: 6px 7px; font-size: 12px; text-align
   .side-label { display: none; }
   .content, .topbar { padding-left: 18px; padding-right: 18px; }
   .hero h1 { font-size: 34px; }
+  .why-grid, .trust-grid { grid-template-columns: 1fr; }
+  .landing-section h2 { font-size: 23px; }
 }

@@ -47,6 +47,9 @@ out-of-core processing pipeline.
 * **Excel support** is limited to tabular sheets; merged cells, multi-row headers
   and named ranges are not interpreted. `.xls` reading depends on `xlrd` and is
   untested in CI.
+* **JSON must be tabular.** Arrays of objects, one object, or equal-length
+  columns are accepted. Nested objects are refused rather than silently
+  flattened. Parquet is read fully into memory; there is no out-of-core path.
 * **Automatic table joins** are not performed. Relationships are suggested and
   shown; cross-table analytics (harvest × sales) currently require a prepared
   joined file rather than an in-app join builder.
@@ -56,6 +59,13 @@ out-of-core processing pipeline.
   reported.
 * **Currency and units** are not converted. Monetary and mass units are taken as
   given; mixing currencies in one column will silently mix them in totals.
+* **No Monte Carlo simulation.** The scenario lab is deterministic arithmetic on
+  observed totals. Probabilistic simulation with distributions is not built.
+* **No optimisation solver.** Linear programming, resource allocation and profit
+  maximisation under constraints are not implemented.
+* **No multiple-comparison correction or bootstrap intervals.** Effect sizes and
+  single-test confidence intervals are provided instead.
+* **No bootstrap, power analysis or missing-data imputation models.**
 
 ## Platform limitations
 
@@ -79,7 +89,7 @@ out-of-core processing pipeline.
 
 ## Verification honesty
 
-* Unit and integration tests cover the analytics and the API (84 tests) and an
+* Unit and integration tests cover the analytics and the API (99 tests) and an
   end-to-end smoke script covers the HTTP workflow (77 checks).
 * The user interface is type-checked and builds, but **no automated browser test
   clicks through it**. Treat visual/interaction polish as needing human review.

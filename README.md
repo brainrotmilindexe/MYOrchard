@@ -7,6 +7,9 @@ cleans with a recorded audit trail, runs exploratory and statistical analysis,
 builds and validates predictive models, simulates scenarios, and exports PDF,
 HTML, Excel, CSV and JSON reports — all computed by real analytical code on your data.
 
+Live application: **https://myorchard.onrender.com** (synthetic demonstration data;
+free instance, so the first visit after a pause takes up to a minute).
+
 The repository began as a single-dataset mango portfolio project. It has been
 rebuilt into an application: a FastAPI backend, a React/TypeScript interface, a
 test suite and documented methodology. The original 15-season, 7-table
@@ -14,9 +17,52 @@ synthetic mango dataset is preserved as the demonstration environment.
 
 ![Dataset overview](docs/screenshots/02-overview.png)
 
+## Why MYOrchard exists
+
+> Analysis is not just about getting an answer. It is about understanding,
+> verifying and reproducing how that answer was obtained.
+
+Most analytical questions cross several tools: data in a spreadsheet, cleaning by
+hand, a statistic in a script, a model in a notebook, a chart in a dashboard and a
+write-up in a document. Each tool is good at its job. The joins between them are
+where the record is lost: which rows were removed, which test was used, which
+model version produced the number.
+
+MYOrchard keeps the steps and the results in one workspace on one dataset. It is
+not a claim of better algorithms — the calculations use SciPy, statsmodels and
+scikit-learn. And it is not a replacement for Python, R, a BI platform, a
+spreadsheet or an AI assistant. The proposition is the **workflow and the
+record**.
+
+**Problem it addresses.** Scattered analysis is hard to audit, hard to repeat and
+easy to misstate. Cleaning decisions disappear, model scores are reported without
+a baseline, forecasts are presented without uncertainty, and old results cannot
+be rebuilt. See [PROBLEM_STATEMENT.md](docs/PROBLEM_STATEMENT.md).
+
+**Who it is for.** Orchard, farm and agribusiness managers working from their own
+records; analysts and students who need a structured path from a raw table to a
+defensible result; reviewers who must see how a number was produced.
+
+**What it does not replace.** Custom research code in Python or R, organization-wide
+dashboards across many sources, data entry in a spreadsheet, or specialised
+statistical packages for procedures not implemented here. See
+[COMPETITIVE_POSITIONING.md](docs/COMPETITIVE_POSITIONING.md).
+
+**What is genuinely different.** Raw uploads kept intact; cleaning steps numbered,
+parameterised and reversible; statistics returned with assumptions and effect
+sizes; models scored against a naive baseline with leakage checks; domain modules
+that refuse when required roles are missing; reports rebuilt at export time.
+Every claim is backed by the implementation — see
+[ANALYTICAL_TRUST.md](docs/ANALYTICAL_TRUST.md) and the test suite.
+
+**Complete workflows.** Three end-to-end walkthroughs (production profitability,
+general statistical comparison, forecasting) are in
+[USE_CASES.md](docs/USE_CASES.md).
+
 ## Contents
 
 - [What it does](#what-it-does)
+- [Why MYOrchard exists](#why-myorchard-exists)
 - [Quick start](#quick-start)
 - [Deployment](#deployment)
 - [How to use it](#how-to-use-it)
@@ -244,4 +290,9 @@ conversion — is in [docs/LIMITATIONS.md](docs/LIMITATIONS.md).
 | [DEPLOYMENT.md](docs/DEPLOYMENT.md) | Local, Docker and Render deployment, environment variables, free-plan limits |
 | [USER_GUIDE.md](docs/USER_GUIDE.md) | Every workspace section, in order of use |
 | [ROADMAP.md](docs/ROADMAP.md) | What is implemented, what is deferred and why |
+| [WHY_MYORCHARD.md](docs/WHY_MYORCHARD.md) | Problem, proposition, principles and their implementation status |
+| [PROBLEM_STATEMENT.md](docs/PROBLEM_STATEMENT.md) | The scattered-workflow problem and the structured alternative |
+| [COMPETITIVE_POSITIONING.md](docs/COMPETITIVE_POSITIONING.md) | Honest comparison with search, AI, spreadsheets, BI, Python/R and statistical software |
+| [USE_CASES.md](docs/USE_CASES.md) | Three complete workflows with method, interpretation and limitations |
+| [ANALYTICAL_TRUST.md](docs/ANALYTICAL_TRUST.md) | Assumptions, validation, leakage control, reproducibility and evidence |
 | [CHANGELOG.md](CHANGELOG.md) | What changed in the rebuild |

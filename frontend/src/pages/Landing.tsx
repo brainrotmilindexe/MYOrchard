@@ -43,7 +43,9 @@ export default function Landing({ unavailable = false }: { unavailable?: boolean
           <span className="dot" /> MYOrchard
         </div>
         <div className="row small muted">
-          <span>Universal analytics workspace</span>
+          <a className="top-link" href="#why">Why MYOrchard?</a>
+          <a className="top-link" href="#use-cases">Use cases</a>
+          <a className="top-link" href="#methodology">Methodology</a>
           <a className="btn btn-sm" href="/api/health" target="_blank" rel="noreferrer">
             API status
           </a>
@@ -192,11 +194,191 @@ export default function Landing({ unavailable = false }: { unavailable?: boolean
         <div className="feature">
           <h4>Reports you can hand over</h4>
           <p className="small muted">
-            Executive PDF, multi-sheet Excel and CSV exports containing the calculated results, methods and
-            limitations.
+            Executive PDF, standalone HTML, multi-sheet Excel, CSV and JSON exports containing the calculated
+            results, methods and limitations.
           </p>
         </div>
       </div>
+
+      <section className="landing-section" id="why">
+        <span className="eyebrow">Why MYOrchard?</span>
+        <h2>
+          Analysis is not just about getting an answer. It is about understanding, verifying and reproducing how
+          that answer was obtained.
+        </h2>
+        <p className="lede">
+          A real question usually crosses several tools: a spreadsheet, a cleaning script, a statistics package,
+          a notebook, a chart tool and a document. Each tool works. The joins between them are where the record
+          is lost — which rows were dropped, which test was used, which model version produced the number.
+          MYOrchard keeps those steps in one workspace, on one dataset, so the result can be checked later.
+        </p>
+
+        <div className="why-grid">
+          <div className="why-card">
+            <h4>One record, not many files</h4>
+            <p className="small muted">
+              The original upload stays untouched. Cleaning steps are numbered, parameterised and reversible.
+              Every statistical result and model run is stored with the settings that produced it.
+            </p>
+          </div>
+          <div className="why-card">
+            <h4>Numbers come from code</h4>
+            <p className="small muted">
+              SciPy, statsmodels and scikit-learn compute every figure. Each test reports its assumptions,
+              effect size and limitations. Nothing is invented to look complete.
+            </p>
+          </div>
+          <div className="why-card">
+            <h4>Refusal over guessing</h4>
+            <p className="small muted">
+              Agricultural, commercial and model modules run only when the required columns exist. When the data
+              cannot support a method, the platform says so and names what is missing.
+            </p>
+          </div>
+        </div>
+
+        <h3 className="compare-title">How it relates to tools you already use</h3>
+        <p className="small muted" style={{ maxWidth: "70ch" }}>
+          MYOrchard does not claim better algorithms or a replacement for these tools. It combines a guided
+          workflow with a stored record of each step.
+        </p>
+        <div className="table-wrap">
+          <table className="compare">
+            <thead>
+              <tr>
+                <th>Tool</th>
+                <th>Strong at</th>
+                <th>Where MYOrchard differs</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Google Search</td>
+                <td>Finding methods, definitions and public datasets</td>
+                <td>Runs and records the analysis on your own file</td>
+              </tr>
+              <tr>
+                <td>General AI assistants</td>
+                <td>Explanation, drafting, code suggestions, critique</td>
+                <td>Deterministic calculations; the steps and settings are stored</td>
+              </tr>
+              <tr>
+                <td>Excel / Google Sheets</td>
+                <td>Data entry, quick arithmetic, flexible small models</td>
+                <td>Cleaning and tests are explicit, recorded operations</td>
+              </tr>
+              <tr>
+                <td>Power BI / Tableau</td>
+                <td>Interactive dashboards and monitoring</td>
+                <td>Statistics, model validation and reports beside the data preparation</td>
+              </tr>
+              <tr>
+                <td>Python / R</td>
+                <td>Full analytical freedom and custom methods</td>
+                <td>A guided path for people who do not write code; Python stays available</td>
+              </tr>
+              <tr>
+                <td>Specialised statistical software</td>
+                <td>Mature implementations of specific procedures</td>
+                <td>Documented, tested method set, not a claim of equivalence</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section className="landing-section" id="use-cases">
+        <span className="eyebrow">Use cases</span>
+        <h2>Three complete workflows</h2>
+        <div className="why-grid">
+          <div className="why-card">
+            <h4>1 · Production and profitability</h4>
+            <p className="small muted">
+              Load a harvest table, confirm the quantity and area roles, read yield per acre and rejection by
+              variety, then test whether variety means differ (ANOVA with assumption checks and effect size).
+              Export the agricultural report.
+            </p>
+            <a className="small-link" href="https://github.com/brainrotmilindexe/MYOrchard/blob/main/docs/USE_CASES.md" target="_blank" rel="noreferrer">
+              Read the full walkthrough →
+            </a>
+          </div>
+          <div className="why-card">
+            <h4>2 · General statistical comparison</h4>
+            <p className="small muted">
+              Upload sales data, clean duplicates and missing values with a preview, inspect distributions and
+              correlations, then compare two groups with Welch's t-test and a confidence interval for the
+              difference.
+            </p>
+            <a className="small-link" href="https://github.com/brainrotmilindexe/MYOrchard/blob/main/docs/USE_CASES.md" target="_blank" rel="noreferrer">
+              Read the full walkthrough →
+            </a>
+          </div>
+          <div className="why-card">
+            <h4>3 · Forecasting and modelling</h4>
+            <p className="small muted">
+              Choose a date column and a measure, compare naive, exponential smoothing, ARIMA and lag-based
+              models on a held-out period, read the forecast interval and export the model evaluation report.
+            </p>
+            <a className="small-link" href="https://github.com/brainrotmilindexe/MYOrchard/blob/main/docs/USE_CASES.md" target="_blank" rel="noreferrer">
+              Read the full walkthrough →
+            </a>
+          </div>
+        </div>
+        <p className="small muted" style={{ marginTop: 14 }}>
+          The walkthroughs use the synthetic demonstration dataset where stated. No real farm or market figures
+          are presented as results.
+        </p>
+      </section>
+
+      <section className="landing-section" id="methodology">
+        <span className="eyebrow">Methodology and trust</span>
+        <h2>How a result can be checked</h2>
+        <div className="trust-grid">
+          <div>
+            <strong>Assumptions</strong>
+            <p className="small muted">Normality, variance and expected-count checks run with each test; failures are reported with an alternative.</p>
+          </div>
+          <div>
+            <strong>Leakage control</strong>
+            <p className="small muted">Chronological splits for time data, pipelines for preprocessing, target-derived columns excluded.</p>
+          </div>
+          <div>
+            <strong>Baselines</strong>
+            <p className="small muted">Every model is reported next to a naive baseline so complexity must earn its place.</p>
+          </div>
+          <div>
+            <strong>Reproducibility</strong>
+            <p className="small muted">Fixed seed, stored parameters and metrics, reports rebuilt at export time.</p>
+          </div>
+          <div>
+            <strong>Uncertainty</strong>
+            <p className="small muted">Confidence intervals, forecast intervals and explicit hypothetical labelling for scenarios.</p>
+          </div>
+          <div>
+            <strong>Evidence</strong>
+            <p className="small muted">99 automated tests, including checks against SciPy and known reference data.</p>
+          </div>
+        </div>
+        <a className="small-link" href="https://github.com/brainrotmilindexe/MYOrchard/blob/main/docs/ANALYTICAL_TRUST.md" target="_blank" rel="noreferrer">
+          Analytical trust document →
+        </a>
+      </section>
+
+      <footer className="landing-footer" id="about">
+        <div>
+          <strong>MYOrchard</strong>
+          <p className="small muted" style={{ margin: "4px 0 0" }}>
+            An integrated analytics workspace for agricultural and commercial data. Built with FastAPI, React,
+            pandas, SciPy, statsmodels and scikit-learn. Demonstration data is synthetic.
+          </p>
+        </div>
+        <div className="row small">
+          <a href="https://github.com/brainrotmilindexe/MYOrchard" target="_blank" rel="noreferrer">Repository</a>
+          <a href="https://github.com/brainrotmilindexe/MYOrchard/blob/main/docs/USER_GUIDE.md" target="_blank" rel="noreferrer">User guide</a>
+          <a href="https://github.com/brainrotmilindexe/MYOrchard/blob/main/docs/METHODOLOGY.md" target="_blank" rel="noreferrer">Methodology</a>
+          <a href="/docs" target="_blank" rel="noreferrer">API</a>
+        </div>
+      </footer>
     </div>
   );
 }
