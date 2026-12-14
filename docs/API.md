@@ -38,8 +38,10 @@ input), `401` (missing key), `404` (not found), `413` (too large),
 | PATCH | `/api/datasets/{id}` | `{name?, description?}` |
 | DELETE | `/api/datasets/{id}` | Removes metadata, Parquet, reports, models |
 
-Upload constraints: `.csv`, `.xlsx`, `.xls`, `.xlsm`; ≤ 100 MB per file; ≤ 10
-files; ≤ 2,000,000 rows and 300 columns per table; binary/NUL payloads rejected.
+Upload constraints: `.csv`, `.xlsx`, `.xls`, `.xlsm`, `.json`, `.parquet`; ≤ 100 MB
+per file; ≤ 10 files; ≤ 2,000,000 rows and 300 columns per table; binary/NUL
+payloads rejected (valid Parquet files are exempt from the NUL check). JSON must
+be an array of objects, a single object, or an object of equal-length columns.
 
 ## Tables and records
 
@@ -169,7 +171,7 @@ target, single class, short series).
 | Method | Path | Params |
 | --- | --- | --- |
 | GET | `/api/datasets/{id}/reports` | Export history |
-| GET | `/api/datasets/{id}/reports/{kind}` | `fmt=pdf\|xlsx\|csv\|json`, optional `model_run_id` |
+| GET | `/api/datasets/{id}/reports/{kind}` | `fmt=pdf\|xlsx\|csv\|json\|html`, optional `model_run_id` |
 
 Kinds: `executive`, `data_quality`, `eda`, `agriculture`, `business`,
 `insights`, `model`, `statistics`.

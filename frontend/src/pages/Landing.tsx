@@ -119,7 +119,7 @@ export default function Landing({ unavailable = false }: { unavailable?: boolean
           <input
             ref={inputRef}
             type="file"
-            accept=".csv,.xlsx,.xls,.xlsm"
+            accept=".csv,.xlsx,.xls,.xlsm,.json,.parquet"
             multiple
             style={{ display: "none" }}
             onChange={(e) => {
@@ -148,7 +148,7 @@ export default function Landing({ unavailable = false }: { unavailable?: boolean
           )}
           {error && <div className="error" style={{ marginTop: 12 }}>{error}</div>}
           <p className="small muted" style={{ marginTop: 14, marginBottom: 0 }}>
-            Limit: 100 MB per file, 2,000,000 rows per table, up to 10 files at once.
+            CSV, Excel, JSON or Parquet. Limit: 100 MB per file, 2,000,000 rows per table, up to 10 files at once.
           </p>
         </div>
       </div>

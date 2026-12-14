@@ -7,6 +7,7 @@ charts drawn with reportlab's own graphics layer (no extra dependencies).
 
 from __future__ import annotations
 
+import html
 import io
 from datetime import datetime, timezone
 from typing import Any
@@ -519,6 +520,158 @@ def build_excel(bundle: dict[str, Any], kind: str) -> bytes:
             for sheet_name, frame in bundle["extra_frames"].items():
                 frame.to_excel(writer, sheet_name=sheet_name[:31], index=False)
     return buffer.getvalue()
+
+
+def _html_table(headers: list[str], rows: list[list[Any]]) -> str:
+    head = "".join(f"<th>{html.escape(str(h))}</th>" for h in headers)
+    body = "".join(
+        "<tr>" + "".join(f"<td>{html.escape('' if c is None else str(c))}</td>" for c in row) + "</tr>"
+        for row in rows
+    )
+    return f"<table><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table>"
+
+
+def _kpi_rows(rows: list[dict[str, Any]]) -> list[list[Any]]:
+    out: list[list[Any]] = []
+    for row in rows:
+        if row.get("value") is None:
+            continue
+        value = row["value"]
+        if row.get("format") == "percent":
+            shown = pct(value)
+        elif isinstance(value, (int, float)):
+            shown = fmt(float(value))
+        else:
+            shown = value
+        out.append([row.get("label", ""), shown, row.get("unit") or "", row.get("basis", "")])
+    return out
+
+
+def build_html(bundle: dict[str, Any], kind: str) -> bytes:
+    """Self-contained HTML report: same numbers as the PDF, no external assets."""
+    dataset = bundle["dataset"]
+    analysis = bundle["analysis"]
+    synthetic = dataset.source == "demo"
+    generated = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    parts: list[str] = []
+
+    parts.append(
+        f"<h1>{html.escape(dataset.name)}</h1>"
+        f"<p class='meta'>{html.escape(kind.replace('_', ' ').title())} report \u00b7 generated {generated}</p>"
+    )
+    if synthetic:
+        parts.append(
+            "<p class='warn'>This dataset is synthetic demonstration data. Every figure describes "
+            "simulated records, not real farm or market observations.</p>"
+        )
+
+    tables = analysis["tables"]
+    parts.append("<h2>Data summary</h2>")
+    parts.append(
+        _html_table(
+            ["Field", "Value"],
+            [
+                ["Dataset", dataset.name],
+                ["Source", "Synthetic demonstration" if synthetic else dataset.source],
+                ["Domain", dataset.domain],
+                ["Tables", len(tables)],
+                ["Rows", sum(e["table"].n_rows for e in tables)],
+                ["Columns", sum(e["table"].n_columns for e in tables)],
+                ["Description", dataset.description or ""],
+            ],
+        )
+    )
+
+    parts.append("<h2>Data quality</h2>")
+    for entry in tables:
+        q = entry.get("quality") or {}
+        if not q:
+            continue
+        parts.append(f"<h3>{html.escape(entry['name'])}")
+        parts.append(
+            f"<p>Score <b>{q.get('score')}</b>/100 (grade {html.escape(str(q.get('grade')))}, "
+            f"{html.escape(str(q.get('label')))}). Formula: 100 x (0.30 completeness + 0.20 validity "
+            "+ 0.15 uniqueness + 0.15 consistency + 0.10 coverage + 0.10 integrity).</p>"
+        )
+        components = q.get("components") or {}
+        if components:
+            parts.append(
+                _html_table(
+                    ["Component", "Score (0-1)"],
+                    [[k, f"{v:.3f}"] for k, v in components.items()],
+                )
+            )
+        issues = (q.get("issues") or [])[:10]
+        if issues:
+            parts.append(f"<h3>Quality issues \u2014 {html.escape(entry['name'])}</h3>")
+            parts.append(
+                _html_table(
+                    ["Severity", "Category", "Column", "Issue"],
+                    [[i.get("severity"), i.get("category"), i.get("column") or "\u2014", i.get("message")] for i in issues],
+                )
+            )
+
+    for key, title in (("business", "Commercial performance"), ("agri", "Agricultural performance")):
+        block = analysis.get(key)
+        if not block:
+            continue
+        rows = _kpi_rows(block.get("kpis", []))
+        if not rows:
+            continue
+        parts.append(f"<h2>{title}</h2>")
+        parts.append(_html_table(["Metric", "Value", "Unit", "Calculation"], rows))
+
+    insights = (analysis.get("insights") or {}).get("insights", [])
+    if insights:
+        parts.append("<h2>Findings</h2>")
+        items = []
+        for i, item in enumerate(insights[:15], 1):
+            limitations = "; ".join(item.get("limitations", []) or [])
+            items.append(
+                f"<li><b>{html.escape(str(item.get('question')))}</b><br>"
+                f"{html.escape(str(item.get('interpretation')))}"
+                f"<br><span class='meta'>Method: {html.escape(str(item.get('method')))} "
+                f"\u00b7 score {item.get('score')}</span>"
+                + (f"<br><span class='meta'>Limitations: {html.escape(limitations)}</span>" if limitations else "")
+                + "</li>"
+            )
+        parts.append(f"<ol>{''.join(items)}</ol>")
+
+    parts.append("<h2>Methodology and limitations</h2>")
+    parts.append(
+        "<ul>"
+        "<li>Statistics are descriptive or inferential as labelled; no causal claim is made from observational data.</li>"
+        "<li>Data-quality scores are weighted heuristics with documented components, not certifications.</li>"
+        "<li>Missing values are handled only by cleaning operations the user applied; each is recorded in the lineage log.</li>"
+        "<li>All figures are recomputed from the current cleaned data at export time.</li>"
+        "<li>Simulation and forecast results are hypothetical or uncertain and are labelled as such in the application.</li>"
+        "</ul>"
+    )
+    parts.append("<p class='meta'>Generated by MYOrchard v2.0.0.</p>")
+
+    document = f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{html.escape(dataset.name)} \u2014 MYOrchard report</title>
+<style>
+:root {{ color-scheme: light; }}
+body {{ font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  color: #1f2a24; background: #fbfcfa; margin: 0; padding: 32px 20px; line-height: 1.55; }}
+main {{ max-width: 960px; margin: 0 auto; background: #fff; border: 1px solid #dbe4dd;
+  border-radius: 10px; padding: 32px 36px; }}
+h1 {{ font-size: 26px; margin: 0 0 4px; color: #1b3a2f; }}
+h2 {{ font-size: 18px; margin: 28px 0 10px; color: #1b3a2f; border-bottom: 1px solid #e3eae5; padding-bottom: 4px; }}
+h3 {{ font-size: 14px; margin: 18px 0 6px; color: #3e7c59; }}
+table {{ border-collapse: collapse; width: 100%; font-size: 13px; margin: 8px 0 4px; }}
+th {{ background: #1b3a2f; color: #fff; text-align: left; padding: 6px 8px; font-weight: 600; }}
+td {{ border: 1px solid #dde6e0; padding: 6px 8px; vertical-align: top; }}
+tbody tr:nth-child(even) {{ background: #f4f8f5; }}
+.meta {{ color: #6b7a72; font-size: 12px; }}
+.warn {{ background: #fdf5e3; border: 1px solid #e8d9ab; padding: 10px 12px; border-radius: 6px; font-size: 13px; }}
+@media print {{ body {{ background: #fff; padding: 0; }} main {{ border: 0; }} }}
+</style></head>
+<body><main>{''.join(parts)}</main></body></html>"""
+    return document.encode("utf-8")
 
 
 def save_report(dataset_id: str, content: bytes, filename: str) -> str:

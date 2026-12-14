@@ -13,10 +13,15 @@ The suite uses a temporary storage directory created in `tests/conftest.py`
 before the app is imported, so tests never touch real workspace data and can run
 repeatedly.
 
+Upload formats and HTML reports are covered in `tests/test_ingestion_formats.py`:
+JSON arrays and column objects, ragged or nested JSON refusal, Parquet round
+trips, invalid Parquet refusal, unsupported extensions, every report format, and
+the synthetic-data label in exported HTML.
+
 ## Verified result at the time of writing
 
 ```
-84 passed in 7.00s          # pytest (unit + integration)
+99 passed                   # pytest (unit + integration)
 77/77 checks passed         # end-to-end API smoke workflow
 ```
 

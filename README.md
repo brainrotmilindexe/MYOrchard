@@ -5,7 +5,7 @@
 Upload a spreadsheet and MYOrchard profiles every column, scores data quality,
 cleans with a recorded audit trail, runs exploratory and statistical analysis,
 builds and validates predictive models, simulates scenarios, and exports PDF,
-Excel, CSV and JSON reports — all computed by real analytical code on your data.
+HTML, Excel, CSV and JSON reports — all computed by real analytical code on your data.
 
 The repository began as a single-dataset mango portfolio project. It has been
 rebuilt into an application: a FastAPI backend, a React/TypeScript interface, a
@@ -31,7 +31,7 @@ synthetic mango dataset is preserved as the demonstration environment.
 
 | Capability | What actually happens |
 | --- | --- |
-| **Ingest** | CSV, XLSX, XLS. Multiple files become related tables. Type inference, semantic roles, key and relationship discovery. |
+| **Ingest** | CSV, XLSX, XLS, JSON, Parquet. Multiple files become related tables. Type inference, semantic roles, key and relationship discovery. |
 | **Profile** | Per-column types, distributions, missingness, duplicates, case variants, constants, date ranges, negative quantities. |
 | **Quality score** | Weighted six-component score with the formula, raw inputs and every issue exposed, so it can be recomputed by hand. |
 | **Clean** | Nine documented operations with preview, cell-level before/after, ordered lineage and reset to the immutable original. |
@@ -42,7 +42,7 @@ synthetic mango dataset is preserved as the demonstration environment.
 | **Discoveries** | Ranked, rule-based analytical questions with the method used, the numbers, chart data, confidence and limitations. |
 | **Modelling** | Regression, classification, clustering, anomaly detection and forecasting with hold-out and time-aware validation, baselines, cross-validation, permutation importance, partial dependence and leakage checks. |
 | **Simulation** | Price, volume, cost and wastage levers with sensitivity sweep and tornado view — deterministic arithmetic, clearly labelled hypothetical. |
-| **Reports** | Executive, quality, EDA, agricultural, commercial, insights and model reports as PDF, multi-sheet Excel, CSV or JSON. |
+| **Reports** | Executive, quality, EDA, agricultural, commercial, insights and model reports as PDF, standalone HTML, multi-sheet Excel, CSV or JSON. |
 
 Every module refuses when the required fields are absent and says which fields it
 needs. Nothing is fabricated to make a chart appear.
@@ -111,7 +111,7 @@ the demonstration data and moderate uploads within the limits in
 ## How to use it
 
 1. **Start with data.** Click *Explore the demonstration dataset* to load the
-   preserved mango example, or drop up to ten CSV/Excel files. Each file becomes
+   preserved mango example, or drop up to ten CSV, Excel, JSON or Parquet files. Each file becomes
    a table; worksheets in a workbook become separate tables.
 2. **Check the profile and quality.** Column types and semantic roles are
    inferred. Correct any role in *Data & cleaning → Column meanings*; the
@@ -241,4 +241,7 @@ conversion — is in [docs/LIMITATIONS.md](docs/LIMITATIONS.md).
 | [TESTING.md](docs/TESTING.md) | What is tested, how to run it, what is not tested |
 | [SECURITY.md](docs/SECURITY.md) | Isolation, upload handling, threat model, public-deployment checklist |
 | [LIMITATIONS.md](docs/LIMITATIONS.md) | Honest boundaries and unimplemented capabilities |
+| [DEPLOYMENT.md](docs/DEPLOYMENT.md) | Local, Docker and Render deployment, environment variables, free-plan limits |
+| [USER_GUIDE.md](docs/USER_GUIDE.md) | Every workspace section, in order of use |
+| [ROADMAP.md](docs/ROADMAP.md) | What is implemented, what is deferred and why |
 | [CHANGELOG.md](CHANGELOG.md) | What changed in the rebuild |

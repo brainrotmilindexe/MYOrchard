@@ -4,13 +4,13 @@ import { Badge, Callout, Card, DataTable, ErrorBox, StateBlock, useAsync } from 
 import type { TabProps } from "./types";
 
 const REPORTS = [
-  { kind: "executive", title: "Executive report", body: "Headline findings, quality, commercial and agricultural performance, ranked insights, methodology and limitations.", formats: ["pdf", "xlsx", "csv"] },
-  { kind: "data_quality", title: "Data quality report", body: "Scores, every component and input, all flagged issues per table, and the processing lineage.", formats: ["pdf", "xlsx", "csv"] },
-  { kind: "eda", title: "Exploratory report", body: "Variable mix, strongest associations, missingness and group comparisons.", formats: ["pdf", "xlsx", "csv"] },
-  { kind: "agriculture", title: "Agricultural report", body: "Production, yield per acre and hectare, rejection rates, variety and block performance, seasonality.", formats: ["pdf", "xlsx", "csv"] },
-  { kind: "business", title: "Commercial report", body: "Revenue, margin, product mix, customer concentration and growth decomposition.", formats: ["pdf", "xlsx", "csv"] },
-  { kind: "insights", title: "Insights report", body: "All discoveries with method, supporting numbers, confidence and limitations.", formats: ["pdf", "xlsx", "csv"] },
-  { kind: "model", title: "Model evaluation report", body: "The most recent model's metrics, validation scheme, diagnostics and stated limitations.", formats: ["pdf", "xlsx", "csv"] },
+  { kind: "executive", title: "Executive report", body: "Headline findings, quality, commercial and agricultural performance, ranked insights, methodology and limitations.", formats: ["pdf", "html", "xlsx", "csv"] },
+  { kind: "data_quality", title: "Data quality report", body: "Scores, every component and input, all flagged issues per table, and the processing lineage.", formats: ["pdf", "html", "xlsx", "csv"] },
+  { kind: "eda", title: "Exploratory report", body: "Variable mix, strongest associations, missingness and group comparisons.", formats: ["pdf", "html", "xlsx", "csv"] },
+  { kind: "agriculture", title: "Agricultural report", body: "Production, yield per acre and hectare, rejection rates, variety and block performance, seasonality.", formats: ["pdf", "html", "xlsx", "csv"] },
+  { kind: "business", title: "Commercial report", body: "Revenue, margin, product mix, customer concentration and growth decomposition.", formats: ["pdf", "html", "xlsx", "csv"] },
+  { kind: "insights", title: "Insights report", body: "All discoveries with method, supporting numbers, confidence and limitations.", formats: ["pdf", "html", "xlsx", "csv"] },
+  { kind: "model", title: "Model evaluation report", body: "The most recent model's metrics, validation scheme, diagnostics and stated limitations.", formats: ["pdf", "html", "xlsx", "csv"] },
 ];
 
 export default function Reports({ dataset }: TabProps) {
@@ -19,7 +19,7 @@ export default function Reports({ dataset }: TabProps) {
   const [version, setVersion] = useState(0);
   const reports = useAsync(() => api.reports(dataset.id), [dataset.id, version]);
 
-  async function exportReport(kind: string, fmt: "pdf" | "xlsx" | "csv") {
+  async function exportReport(kind: string, fmt: "pdf" | "xlsx" | "csv" | "html") {
     const key = `${kind}-${fmt}`;
     setBusy(key);
     setError(null);
@@ -58,7 +58,7 @@ export default function Reports({ dataset }: TabProps) {
                   key={fmt}
                   className={`btn btn-sm${fmt === "pdf" ? " btn-primary" : ""}`}
                   disabled={busy !== null}
-                  onClick={() => exportReport(report.kind, fmt as "pdf" | "xlsx" | "csv")}
+                  onClick={() => exportReport(report.kind, fmt as "pdf" | "xlsx" | "csv" | "html")}
                 >
                   {busy === `${report.kind}-${fmt}` ? <span className="spinner" /> : null}
                   {fmt.toUpperCase()}

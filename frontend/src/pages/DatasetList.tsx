@@ -68,12 +68,12 @@ export default function DatasetList() {
 
         <div className="content stack">
           {showUpload && (
-            <Card title="Upload data" subtitle="CSV, XLSX or XLS · multiple files become related tables">
+            <Card title="Upload data" subtitle="CSV, Excel, JSON or Parquet · multiple files become related tables">
               <div className="stack-sm">
                 <input
                   ref={inputRef}
                   type="file"
-                  accept=".csv,.xlsx,.xls,.xlsm"
+                  accept=".csv,.xlsx,.xls,.xlsm,.json,.parquet"
                   multiple
                   onChange={(e) => handleFiles(e.target.files)}
                   disabled={uploading}

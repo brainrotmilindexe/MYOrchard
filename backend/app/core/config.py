@@ -41,7 +41,7 @@ class Settings:
     )
     max_columns_per_table: int = 300
     csv_chunk_size: int = 100_000
-    allowed_extensions: tuple[str, ...] = (".csv", ".xlsx", ".xls", ".xlsm")
+    allowed_extensions: tuple[str, ...] = (".csv", ".xlsx", ".xls", ".xlsm", ".json", ".parquet")
     # Analytics defaults
     default_page_size: int = 50
     max_page_size: int = 500

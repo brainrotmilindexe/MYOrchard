@@ -89,7 +89,7 @@ def _csv(bundle: dict[str, Any], kind: str) -> bytes:
 def generate_report(
     dataset_id: str,
     kind: str,
-    fmt: str = Query(default="pdf", pattern="^(pdf|xlsx|csv|json)$"),
+    fmt: str = Query(default="pdf", pattern="^(pdf|xlsx|csv|json|html)$"),
     model_run_id: str | None = None,
     session: Session = Depends(get_db),
     owner_id: str = Depends(require_workspace),
@@ -128,6 +128,10 @@ def generate_report(
         content = reports.build_excel(bundle, kind)
         media = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
         filename = f"{base}.xlsx"
+    elif fmt == "html":
+        content = reports.build_html(bundle, kind)
+        media = "text/html; charset=utf-8"
+        filename = f"{base}.html"
     else:
         content = reports.build_pdf(bundle, kind)
         media = "application/pdf"

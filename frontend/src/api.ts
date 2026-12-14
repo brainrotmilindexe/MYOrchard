@@ -157,7 +157,7 @@ async function download(path: string, filename?: string) {
 }
 
 export const downloads = {
-  report: (id: string, kind: string, fmt: "pdf" | "xlsx" | "csv") =>
+  report: (id: string, kind: string, fmt: "pdf" | "xlsx" | "csv" | "html") =>
     download(`/api/datasets/${id}/reports/${kind}?fmt=${fmt}`),
   table: (id: string, table: string, fmt: "csv" | "xlsx") =>
     download(`/api/datasets/${id}/tables/${encodeURIComponent(table)}/export?fmt=${fmt}`),

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import io
+import json
 import re
 from pathlib import Path
 from typing import Any
@@ -69,21 +70,78 @@ def _read_csv(content: bytes) -> pd.DataFrame:
     raise IngestionError(f"Could not parse CSV file: {last_error}")
 
 
+def _read_json(content: bytes) -> pd.DataFrame:
+    """Accept an array of objects, a single object, or an object of columns."""
+    try:
+        payload = json.loads(content.decode("utf-8-sig"))
+    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+        raise IngestionError(f"Could not parse JSON file: {exc}") from exc
+
+    records: Any = None
+    if isinstance(payload, list):
+        records = payload
+    elif isinstance(payload, dict):
+        values = list(payload.values())
+        lists = [v for v in values if isinstance(v, list)]
+        if payload and all(isinstance(v, list) for v in values):
+            lengths = {len(v) for v in values}
+            if len(lengths) != 1:
+                raise IngestionError(
+                    "JSON columns have different lengths, so no rectangular table can be built."
+                )
+            return pd.DataFrame(payload)
+        if len(lists) == 1:
+            records = lists[0]
+        elif values and all(not isinstance(v, (list, dict)) for v in values):
+            records = [payload]
+
+    if not isinstance(records, list) or not records:
+        raise IngestionError(
+            "JSON must be an array of objects, a single object, or an object whose values are "
+            "equal-length arrays. Nested structures are not flattened automatically."
+        )
+    if any(not isinstance(record, dict) for record in records):
+        raise IngestionError("Every JSON record must be an object of field/value pairs.")
+    return pd.DataFrame(records)
+
+
+def _read_parquet(content: bytes) -> pd.DataFrame:
+    if not content.startswith(b"PAR1") or not content.endswith(b"PAR1"):
+        raise IngestionError("This file is not a valid Parquet file.")
+    try:
+        return pd.read_parquet(io.BytesIO(content))
+    except Exception as exc:  # noqa: BLE001 - surface a readable message
+        raise IngestionError(f"Could not read the Parquet file: {exc}") from exc
+
+
 def read_upload(filename: str, content: bytes) -> list[tuple[str, pd.DataFrame, str | None]]:
     """Parse an uploaded file into ``[(table_name, dataframe, sheet_name)]``."""
     safe = validate_filename(filename)
-    if b"\x00" in content[:65536]:
-        raise IngestionError(
-            "This file contains binary data and is not a readable text or Excel table. "
-            "Export it as CSV or XLSX before uploading."
-        )
     ext = Path(safe).suffix.lower()
     stem = re.sub(r"[^A-Za-z0-9]+", "_", Path(safe).stem).strip("_").lower() or "table"
+
+    if ext not in {".parquet"} and b"\x00" in content[:65536]:
+        raise IngestionError(
+            "This file contains binary data and is not a readable text or Excel table. "
+            "Export it as CSV, JSON, XLSX or Parquet before uploading."
+        )
 
     if ext == ".csv":
         df = _read_csv(content)
         if df.shape[1] < 1:
             raise IngestionError("The CSV file contains no columns.")
+        return [(stem, df, None)]
+
+    if ext == ".json":
+        df = _read_json(content)
+        if df.shape[1] < 1:
+            raise IngestionError("The JSON file contains no fields.")
+        return [(stem, df, None)]
+
+    if ext == ".parquet":
+        df = _read_parquet(content)
+        if df.shape[1] < 1:
+            raise IngestionError("The Parquet file contains no columns.")
         return [(stem, df, None)]
 
     engine = "xlrd" if ext == ".xls" else "openpyxl"
