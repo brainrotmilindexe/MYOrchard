@@ -2,7 +2,7 @@
 
 **A working analytics platform for agricultural and commercial data.**
 
-Uploaded a spreadsheet and MYOrchard profiles every column, scores data quality,
+Upload a spreadsheet and MYOrchard profiles every column, scores data quality,
 cleans with a recorded audit trail, runs exploratory and statistical analysis,
 builds and validates predictive models, simulates scenarios, and exports PDF,
 Excel, CSV and JSON reports — all computed by real analytical code on your data.
